@@ -1,14 +1,174 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="robots">
-  <meta http-equiv="refresh" content="0; url=https://spacestation14.com/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="5; url=https://spacestation14.com/">
   <link rel="canonical" href="https://spacestation14.com/">
-  <title>Redirecting…</title>
-  <script>location.replace("https://spacestation14.com/");</script>
+  <title>Переадресация на Space Station 14…</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #2a0a12 0%, #0b0b0f 70%);
+      color: #f3f4f6;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(20, 20, 28, 0.92);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(220, 38, 38, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .discord-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #5865F2;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .discord-btn:hover {
+      background: #4752c4;
+      transform: translateY(-1px);
+    }
+
+    .redirect-info {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .timer {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #dc2626, #f87171);
+      transform-origin: left;
+      animation: shrink 5s linear forwards;
+    }
+
+    @keyframes shrink {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
+
+    .skip-link {
+      color: #9ca3af;
+      font-size: 13px;
+      text-decoration: underline;
+    }
+
+    .skip-link:hover {
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
-  <a href="https://spacestation14.com/">https://spacestation14.com/</a>
+  <main class="card">
+    <span class="badge">Space Station 13</span>
+    <h1>Scarlet Matrix 13</h1>
+    <p class="desc">
+      Новый сервер на основе <strong>CrimsonGrid</strong> для SS13.<br>
+      Залетай в наш Discord-сервер!
+    </p>
+
+    <a class="discord-btn" href="https://discord.gg/g4Kjq5A49" target="_blank" rel="noopener noreferrer">
+      Присоединиться к Discord
+    </a>
+
+    <div class="redirect-info">
+      Переход на spacestation14.com через <span class="timer" id="timer">5</span> сек…
+      <div class="progress-track">
+        <div class="progress-bar"></div>
+      </div>
+      <a class="skip-link" href="https://spacestation14.com/">Перейти прямо сейчас</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let seconds = 5;
+      const timerEl = document.getElementById("timer");
+      const targetUrl = "https://spacestation14.com/";
+
+      const interval = setInterval(function () {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(interval);
+          location.replace(targetUrl);
+        } else if (timerEl) {
+          timerEl.textContent = seconds;
+        }
+      }, 1000);
+    })();
+  </script>
 </body>
 </html>
